@@ -5,6 +5,7 @@ from models import db, User, Measurement
 import matplotlib.pyplot as plt
 import io
 from flask import send_file
+import os
 
 
 app = Flask(__name__)
@@ -312,5 +313,9 @@ def weight_graph(user_id):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))
 
+    app.run(
+        host="0.0.0.0",
+        port=port
+    )
